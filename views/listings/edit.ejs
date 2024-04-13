@@ -3,7 +3,7 @@
     <div class="col-8 offset-2">
         <br>
         <h3>Edit Your Listing</h3>
-        <form method="post" action="/listings/<%= listing._id %>?_method=PUT" novalidate class="needs-validation">
+        <form method="post" action="/listings/<%= listing._id %>?_method=PUT" novalidate class="needs-validation" enctype="multipart/form-data">
 
             <div class="mb-3">
                 <label for="title" class="form-label">Title</label>
@@ -13,14 +13,22 @@
 
             <div class="mb-3">
                 <label for="description" class="form-label">Description</label>
-                <textarea name="listing[description]" cols="30" rows="3" class="form-control" required><%= listing.description %>"</textarea>
+                <textarea name="listing[description]" cols="30" rows="3" class="form-control" required><%= listing.description %></textarea>
                 <div class="invalid-feedback"> Please enter short description </div>
             </div>
 
+            <div class="mb-2">
+                <label class="mb-3" >Original Listing Image</label><br>
+                <% if(!originalImageUrl.includes("wanderlust_DEV")){ %> 
+                    <img src="<%= originalImageUrl %>" style="height: 200px; width: 300px;"/>
+                <% } else {%>
+                <img src="<%= originalImageUrl %>"/>
+                <% }%>
+            </div> 
+
             <div class="mb-3">
-                <label for="image" class="form-label">Image URL/label>
-                <input type="text" name="listing[image]" value="<%= listing.image %>" class="form-control" required>
-                <div class="invalid-feedback"> Please enter valid Image URL/Link</div>
+                <label for="image" class="form-label">Upload New Image</label>
+                <input type="file" name="listing[image]" class="form-control">
             </div>
 
             <div class="row">
