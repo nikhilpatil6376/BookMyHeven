@@ -74,7 +74,9 @@
               <p class="card-text"> <%= review.comment %> </p>
             </div>
             <form class="mb-3 mt-2" method="post" action="/listings/<%= listing._id %>/reviews/<%= review._id %>?_method=DELETE">
-              <button class="btn btn-sm btn-dark">Delete</button>
+              <% if(currUser && currUser._id.equals(review.author._id)) {%>
+                <button class="btn btn-sm btn-dark">Delete</button>
+              <% } %>
             </form>
           </div>
         <% } %>

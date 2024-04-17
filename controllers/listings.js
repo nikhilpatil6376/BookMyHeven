@@ -73,3 +73,30 @@ module.exports.destroyListing = async (req,res)=>{
     res.redirect("/listings");
 };
 
+module.exports.filteredListing = async (req,res)=>{
+    let {categoryId} = req.params;
+    if(categoryId!="Trending"){
+        const allListings = await Listing.find({category: { $in: [categoryId] }});
+        res.render("listings/index.ejs",{allListings});
+    }else{
+        const allListings = await Listing.aggregate([
+            // Add a new field with the total number of reviews for each listing
+            {
+              $addFields: {
+                totalReviews: { $size: "$reviews" } // Calculate the size of the reviews array
+              }
+            },
+            // Sort documents by the total number of reviews in descending order
+            { $sort: { totalReviews: -1 } },
+            // Limit the result to 1 document (the one with the most reviews)
+            { $limit: 5 }
+          ]);
+        res.render("listings/index.ejs",{allListings});
+    }
+};
+
+module.exports.searchListings= async (req, res) =>{
+    let destination = req.query.search;
+    const allListings = await Listing.find({location:destination});
+    res.render("listings/index.ejs",{allListings});
+};

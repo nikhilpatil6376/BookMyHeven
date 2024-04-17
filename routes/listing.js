@@ -25,6 +25,11 @@ router.get(
     listingController.renderNewForm
 );
 
+router.get(
+    "/destination/",
+    wrapAsync(listingController.searchListings)
+)
+
 router
     .route("/:id")
     .get(
@@ -49,5 +54,10 @@ router.get(
     isOwner,
     wrapAsync(listingController.renderEditForm)
 );
+
+router.get(
+    "/category/:categoryId",
+    wrapAsync(listingController.filteredListing)
+)
 
 module.exports = router;

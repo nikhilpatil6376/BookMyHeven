@@ -16,4 +16,10 @@
         form.classList.add('was-validated')
       }, false)
     })
-  })();
+})();
+
+document.querySelectorAll('.form-check-input').forEach(checkbox => {
+  if (listing.category.includes(checkbox.value)) {
+      checkbox.checked = true;
+  }
+});

@@ -126,6 +126,42 @@ body{
      width: 80vh;
 }
 
+/* Category */
+
+.category-btn-container {
+    display: flex;
+    flex-wrap: wrap;
+}
+
+.category-btn {
+    display: inline-block;
+    margin-right: 10px;
+    margin-bottom: 10px;
+}
+
+.category-btn input[type="checkbox"] {
+    display: none;
+}
+
+.category-btn label {
+    display: inline-block;
+    padding: 8px 12px;
+    background-color: #383737;
+    color: white;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: background-color 0.3s;
+}
+
+.category-btn label:hover {
+    background-color: #383737;
+}
+
+.category-btn input[type="checkbox"]:checked + label {
+    background-color: #fe424d;
+}
+
 
 
 
