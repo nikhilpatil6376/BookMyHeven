@@ -31,6 +31,11 @@ router
 router.get(
     "/logout",
     userController.logout
+    );
+
+router.get(
+    "/",
+    userController.renderSignupForm,
 );
 
 module.exports = router;

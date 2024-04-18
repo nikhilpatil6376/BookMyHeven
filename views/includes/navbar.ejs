@@ -32,3 +32,15 @@
       </div>
     </div>
 </nav>
+<script>
+  document.addEventListener('DOMContentLoaded', function() {
+    const navbarToggler = document.querySelector('.navbar-toggler');
+    const navbar = document.querySelector('.navbar');
+    navbarToggler.addEventListener('click', function() {
+      navbar.style.height = '255px';
+      navbarToggler.addEventListener('click', function() {
+        window.location.reload(true);
+      });
+    });
+  });
+</script>

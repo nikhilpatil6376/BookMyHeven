@@ -29,6 +29,7 @@
 .filter:hover {
     cursor: pointer;
     opacity: 1;
+    color:red;
 }
 
 .filter p {
