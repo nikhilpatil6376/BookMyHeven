@@ -33,9 +33,4 @@ router.get(
     userController.logout
     );
 
-router.get(
-    "/",
-    userController.renderSignupForm,
-);
-
 module.exports = router;

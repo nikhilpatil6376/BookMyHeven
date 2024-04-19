@@ -89,7 +89,7 @@ body{
 }
 
 .card-img-overlay:hover{
-    opacity: 0.3;
+    opacity: 0.4;
     background-color: white;
 }
 
@@ -118,6 +118,22 @@ body{
 .show-card{
    padding-left: 0;
    padding-right: 0;
+}
+
+.card-text p{
+    line-height: 0.8rem;
+}
+
+p.custom-p {
+    line-height: 1.2 !important;
+    text-align: justify;
+  }
+
+/* Review */
+.review-submit-btn{
+    background-color: #fe424d !important;
+    border: none !important;
+    color: white !important;
 }
 
 /* Map */
