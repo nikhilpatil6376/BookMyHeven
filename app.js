@@ -35,6 +35,9 @@ async function main() {
   await mongoose.connect(dbURL);
 }
 
+if (process.env.NODE_ENV === "production") {
+    app.set("trust proxy", 1);
+}
 
 app.set("view engine","ejs");
 app.set("views",path.join(__dirname,"views"));
@@ -51,7 +54,7 @@ const store = MongoStore.create({
     touchAfter: 24 * 3600,
 });
 
-store.on("error", () => {
+store.on("error", (err) => {
     console.log("ERROR IN MONGO SESSION STORE", err);
 });
 
@@ -59,11 +62,14 @@ const sessionOptions = {
     store,
     secret: process.env.SECRET,
     resave: false,
-    saveUninitialized: true,
+    saveUninitialized: false,
+    proxy: process.env.NODE_ENV === "production",
     cookie: {
         expires: Date.now() + 7 * 24 * 60 * 60 * 1000,
         maxAge: 7 * 24 * 60 * 60 * 1000,
         httpOnly: true,
+        sameSite: "lax",
+        secure: process.env.NODE_ENV === "production",
     },
 };
 

@@ -42,7 +42,15 @@ module.exports.saveRedirectUrl = (req, res, next) => {
 module.exports.isOwner = async(req, res, next) => {
     let {id} = req.params;
     let listing = await Listing.findById(id);
-    if(res.locals.currUser && !listing.owner._id.equals(res.locals.currUser._id)){
+    if(!listing){
+        req.flash("error", "Requested Listing Does Not Exits!");
+        return res.redirect("/listings");
+    }
+    if(!listing.owner){
+        req.flash("error", "This listing has no valid owner assigned.");
+        return res.redirect(`/listings/${id}`);
+    }
+    if(res.locals.currUser && !listing.owner.equals(res.locals.currUser._id)){
         req.flash("error", "You are not owner of listing");
         return res.redirect(`/listings/${id}`);
     }
